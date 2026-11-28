@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Amit Rao — junior at Leigh High School in San Jose, Class of 2028. Computational biology projects in Python, water polo, and a streetwear brand." />
+  <title>Amit Rao — Student · Builder · Athlete</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────
+       CSS VARIABLES — light & dark
+    ───────────────────────────────────────── */
+    :root {
+      --bg: #f5f0eb;
+      --bg-alt: #ffffff;
+      --bg-mid: #ede8e3;
+      --bg-skills: #1e1e1e;
+      --text: #1a1a1a;
+      --text-muted: #666666;
+      --text-light: #999999;
+      --accent: #2563eb;
+      --border: #ddd6cd;
+      --nav-bg: #f5f0ebf0;
+      --card-bg: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111827;
+      --bg-alt: #243347;
+      --bg-mid: #1a2b3c;
+      --bg-skills: #0a0f1a;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-light: #6b7280;
+      --accent: #60a5fa;
+      --border: #374151;
+      --nav-bg: #111827f0;
+      --card-bg: #243347;
+    }
+
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ─────────────────────────────────────────
+       NAVIGATION
+    ───────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    #theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    #theme-toggle:hover {
+      background: var(--border);
+    }
+
+    /* ─────────────────────────────────────────
+       LAYOUT HELPERS
+    ───────────────────────────────────────── */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    /* About + Highlights share one viewport — keep them compact */
+    #about .section   { padding: 2.5rem 0; }
+    #highlights .section { padding: 2.5rem 0; }
+
+    .section-full {
+      padding: 5rem 2.5rem;
+    }
+
+    /* Two-column: narrow label | wide content */
+    .two-col {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .col-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      padding-top: 0.2rem;
+      position: sticky;
+      top: 5rem;
+      line-height: 1.4;
+    }
+
+    /* Second block inside the same section (Projects, then Activities) */
+    .two-col + .two-col {
+      margin-top: 3.5rem;
+      padding-top: 3.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 auto;
+      max-width: 920px;
+    }
+
+    /* ─────────────────────────────────────────
+       BUTTONS
+    ───────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-dark {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-dark:hover {
+      opacity: 0.75;
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--text);
+      color: var(--text);
+      margin-left: 0.75rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--text);
+      color: var(--bg);
+      text-decoration: none;
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #home {
+      background: var(--bg);
+      min-height: calc(100vh - 65px);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-wrap {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      line-height: 1.6;
+    }
+
+    .hero-photo {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* ─────────────────────────────────────────
+       ABOUT
+    ───────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .about-body p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-row a {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .social-row a:hover {
+      color: var(--text);
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 3px;
+      margin-top: 3.5rem;
+    }
+
+    /* ─────────────────────────────────────────
+       HIGHLIGHTS (3-UP CARDS)
+    ───────────────────────────────────────── */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .highlight-card {
+      border-top: 2px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .highlight-icon {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .highlight-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .highlight-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────
+       TIMELINE (EXPERIENCE)
+    ───────────────────────────────────────── */
+    .timeline-entry {
+      padding-bottom: 2.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-entry:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .timeline-year {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-org {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ─────────────────────────────────────────
+       EDUCATION GRID
+    ───────────────────────────────────────── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 3rem;
+    }
+
+    .edu-card {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .edu-year {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────
+       SKILLS (always dark)
+    ───────────────────────────────────────── */
+    .skills-section {
+      background: var(--bg-skills);
+      transition: background 0.3s;
+    }
+
+    .skills-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .skills-section .two-col .col-label {
+      color: #6b7280;
+    }
+
+    .skills-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .skill-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #374151;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* ─────────────────────────────────────────
+       CONTACT CTA
+    ───────────────────────────────────────── */
+    .cta-wrap {
+      text-align: center;
+      padding: 6rem 2rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .cta-wrap h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .cta-wrap p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2.5rem 2rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .footer-social a {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: var(--text);
+    }
+
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      text-align: right;
+    }
+
+    .footer-nav a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text);
+    }
+
+    .footer-copy {
+      max-width: 920px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION BACKGROUNDS — alternating
+    ───────────────────────────────────────── */
+    #about {
+      background: var(--bg-alt);
+      transition: background 0.3s;
+    }
+
+    #highlights {
+      background: var(--bg-mid);
+      transition: background 0.3s;
+    }
+
+    #experience {
+      background: var(--bg-alt);
+      transition: background 0.3s;
+    }
+
+    #education {
+      background: var(--bg);
+      transition: background 0.3s;
+    }
+
+    /* #skills already handled by .skills-section */
+    #contact {
+      background: var(--bg-alt);
+      transition: background 0.3s;
+    }
+
+    footer {
+      background: var(--bg);
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 760px) {
+      nav {
+        padding: 0.9rem 1.25rem;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        font-size: 0.7rem;
+      }
+
+      #home {
+        min-height: auto;
+      }
+
+      .hero-wrap {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 3rem 1.5rem;
+        gap: 2.5rem;
+      }
+
+      .hero-photo {
+        width: 220px;
+        height: 220px;
+        margin: 0 auto;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .col-label {
+        position: static;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-photo {
+        max-height: 280px;
+        width: 100%;
+      }
+
+      .highlights-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-cols {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-nav {
+        text-align: left;
+      }
+
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      .section {
+        padding: 3.5rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════ NAV ═══════════════════ -->
+  <nav>
+    <a class="nav-brand" href="#home">Amit</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Projects</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle" title="Toggle dark / light mode">
+      <i class="bi bi-moon-fill" id="theme-icon"></i>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section id="home">
+    <div class="hero-wrap">
+      <div>
+        <div class="hero-kicker">Computational Biology · Water Polo · Entrepreneurship</div>
+        <h1 class="hero-name">Amit Rao</h1>
+        <p class="hero-subtitle">Junior at Leigh High School &nbsp;·&nbsp; San Jose, CA &nbsp;·&nbsp; Class of 2028</p>
+        <a href="#experience" class="btn btn-dark">See my projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <img class="hero-photo" src="assets/amit-profile.jpeg" alt="Amit Rao" />
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ═══════════════════ ABOUT ═══════════════════ -->
+  <section id="about">
+    <div class="container section">
+      <div class="about-grid">
+        <div class="about-body">
+          <h2 class="about-heading">About Me</h2>
+          <p>I'm a junior at Leigh High School in San Jose. What interests me most is the point where biology meets
+            code: using software to read, compare, and edit DNA.</p>
+          <p>Over the past two years I've studied cancer immunotherapy through Polygence, attended a computational
+            biology research camp at Scripps Research, and spent July 2026 in Case Western Reserve University's
+            biomedical engineering summer program. Along the way I wrote two open-source Python tools: a DNA sequence
+            analyzer and a CRISPR guide RNA designer.</p>
+          <p>Away from the keyboard, I play water polo year-round for Leigh and a club team, and I co-run a small
+            streetwear brand with two friends. I plan to study engineering in college, with biomedical engineering at
+            the top of my list.</p>
+          <div class="social-row">
+            <a href="mailto:amitrao2010@gmail.com" title="Email"><i class="bi bi-envelope-fill"></i></a>
+            <a href="https://github.com/amitbrao" title="GitHub" target="_blank"><i class="bi bi-github"></i></a>
+          </div>
+        </div>
+        <img class="about-photo" src="assets/amit-about.jpeg" alt="Amit" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ HIGHLIGHTS ═══════════════════ -->
+  <section id="highlights">
+    <div class="container section">
+      <div class="two-col">
+        <div class="col-label">Highlights</div>
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="bi bi-code-slash"></i></div>
+            <h3>Open-Source Tools</h3>
+            <p>A DNA sequence analyzer and a CRISPR guide RNA designer, both written in Python and backed by 101
+              automated tests.</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="bi bi-water"></i></div>
+            <h3>Water Polo</h3>
+            <p>Driver / wing on Leigh High School varsity and a club team, competing year-round since 2022.</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="bi bi-lightbulb-fill"></i></div>
+            <h3>Co-Founder</h3>
+            <p>Co-founded a streetwear apparel brand with two friends in 2023, where I lead design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ═══════════════════ PROJECTS & ACTIVITIES ═══════════════════ -->
+  <section id="experience">
+    <div class="container section">
+
+      <div class="two-col">
+        <div class="col-label">Projects</div>
+        <div>
+
+          <div class="timeline-entry">
+            <div class="timeline-year">May 2026</div>
+            <div class="timeline-title">CRISPR Guide RNA Designer</div>
+            <div class="timeline-org">Personal Project · Python · Genomics · <a href="https://github.com/amitbrao/crispr-guide-designer" target="_blank" rel="noopener">Code on GitHub</a></div>
+            <p class="timeline-desc">A command-line tool that finds and ranks guide RNAs for CRISPR-Cas9 gene
+              editing. Given a DNA sequence, it locates every site the SpCas9 enzyme can target on both strands,
+              filters out guides with poor GC content or long single-base repeats, and scores the rest for expected
+              on-target activity and estimated off-target risk. The activity score is based on the published Doench
+              et al. (2014) Rule Set 1 model. I validated the tool on the human VEGFA and EMX1 gene targets used in
+              landmark CRISPR studies, and the code is covered by 53 automated tests.</p>
+          </div>
+
+          <div class="timeline-entry">
+            <div class="timeline-year">May 2026</div>
+            <div class="timeline-title">DNA Sequence Analyzer</div>
+            <div class="timeline-org">Personal Project · Python · Bioinformatics · <a href="https://github.com/amitbrao/dna-sequence-analyzer" target="_blank" rel="noopener">Code on GitHub</a></div>
+            <p class="timeline-desc">A Python toolkit for analyzing DNA sequences from FASTA files. It measures GC
+              content along a sequence with a sliding window, finds open reading frames in all six reading frames,
+              and aligns two sequences with the Needleman-Wunsch algorithm to detect single-base changes and classify
+              them as transitions or transversions. Run on human and mouse BRCA1 gene fragments, it found 99.51%
+              sequence identity and a T→C transition at position 44. The code is covered by 48 automated tests.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="two-col" id="activities">
+        <div class="col-label">Activities</div>
+        <div>
+
+          <div class="timeline-entry">
+            <div class="timeline-year">2022 – Present</div>
+            <div class="timeline-title">Water Polo</div>
+            <div class="timeline-org">Leigh High School Varsity · Club Team</div>
+            <p class="timeline-desc">I play driver / wing year-round across the high school and club seasons. Named
+              JV team captain in 2023 and Most Improved Player in 2024, and played on a regional finalist team in
+              2024.</p>
+          </div>
+
+          <div class="timeline-entry">
+            <div class="timeline-year">2023 – Present</div>
+            <div class="timeline-title">Streetwear Apparel Brand</div>
+            <div class="timeline-org">Co-Founder &amp; Design Lead</div>
+            <p class="timeline-desc">Co-founded a streetwear brand with two friends. I lead brand identity design,
+              coordinate the supply chain, run social media marketing, and handle customer service.</p>
+          </div>
+
+          <div class="timeline-entry">
+            <div class="timeline-year">Ongoing</div>
+            <div class="timeline-title">Infinity Club</div>
+            <div class="timeline-org">Leigh High School · Member</div>
+            <p class="timeline-desc">A school club for mathematics beyond the standard curriculum.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ═══════════════════ EDUCATION ═══════════════════ -->
+  <section id="education">
+    <div class="container section">
+      <div class="two-col">
+        <div class="col-label">Education &amp;<br>Programs</div>
+        <div class="edu-grid">
+
+          <div class="edu-card">
+            <div class="edu-year">2024 – 2028</div>
+            <h3>Leigh High School</h3>
+            <p>San Jose, CA · Junior, Class of 2028. Planning to apply to engineering programs, with a focus on
+              biomedical engineering.</p>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-year">Jul 2026</div>
+            <h3>Case Western Reserve University</h3>
+            <p>Biomedical Engineering Summer Program · Cleveland, OH. An introduction to biomedical research and
+              engineering design in the Department of Biomedical Engineering.</p>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-year">Jul 2025</div>
+            <h3>miRCore at Scripps Research</h3>
+            <p>Computational Biology Research Camp · San Diego, CA. Bioinformatics and data analysis methods, taught
+              in a research institute setting.</p>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-year">Jan 2025</div>
+            <h3>Polygence</h3>
+            <p>Six-week pod on treating cancer: hallmarks of cancer, T cell activation, immune checkpoints, classes
+              of immunotherapy, clinical trial stages, and biomarkers that predict treatment outcomes.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SKILLS (dark) ═══════════════════ -->
+  <section id="skills" class="skills-section">
+    <div class="skills-inner">
+      <div class="two-col">
+        <div class="col-label">Skills &amp;<br>Proficiencies</div>
+        <div class="skills-cols">
+
+          <div>
+            <div class="skill-group-title">Technical Skills</div>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>Biopython</li>
+              <li>Git &amp; GitHub</li>
+              <li>Automated Testing</li>
+              <li>JavaScript</li>
+              <li>Robotics &amp; Circuitry</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Subjects &amp; Other Skills</div>
+            <ul class="skill-list">
+              <li>Bioinformatics</li>
+              <li>Molecular Biology</li>
+              <li>Biochemistry</li>
+              <li>Branding &amp; Design</li>
+              <li>Social Media Marketing</li>
+              <li>Team Leadership</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CONTACT ═══════════════════ -->
+  <section id="contact">
+    <div class="cta-wrap">
+      <h2>Let's connect</h2>
+      <p>I'd be glad to hear about research opportunities, internships, and STEM programs, or simply to connect.</p>
+      <a href="mailto:amitrao2010@gmail.com" class="btn btn-dark">Send an email</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-name">Amit Rao</div>
+        <div class="footer-detail">Leigh High School · San Jose, CA · Class of 2028</div>
+        <div class="footer-detail"><a href="mailto:amitrao2010@gmail.com"
+            style="color:var(--text-muted)">amitrao2010@gmail.com</a></div>
+        <div class="footer-social">
+          <a href="mailto:amitrao2010@gmail.com" title="Email"><i class="bi bi-envelope-fill"></i></a>
+          <a href="https://github.com/amitbrao" title="GitHub" target="_blank"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Projects</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-copy">Amit Rao &copy; 2026 · Leigh High School · Class of 2028</div>
+  </footer>
+
+  <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          icon.className = 'bi bi-sun-fill';
+        } else {
+          html.removeAttribute('data-theme');
+          icon.className = 'bi bi-moon-fill';
+        }
+        localStorage.setItem('theme', theme);
+      }
+
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+      toggle.addEventListener('click', function () {
+        applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+
+</body>
+</html>
