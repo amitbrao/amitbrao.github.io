@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Amit Rao — Projects</title>
+  <meta name="description" content="Amit Rao, a junior at Leigh High School in San Jose writing Python tools for computational biology.">
+  <meta property="og:title" content="Amit Rao">
+  <meta property="og:description" content="Computational biology, water polo, and a streetwear brand.">
+  <meta property="og:url" content="https://amitbrao.github.io/v2/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <aside class="side">
+      <h1>Amit <em>Rao</em></h1>
+      <p class="blurb">I write software that reads, compares, and edits DNA.</p>
+      <div class="status">
+        <span class="caps">Currently</span>
+        <span>Junior at Leigh High School, Class of 2028</span>
+        <span>San Jose, CA</span>
+      </div>
+      <nav class="menu">
+        <a href="./">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="activities.html">Activities</a>
+        <a href="education.html">Education</a>
+      </nav>
+      <nav class="links">
+        <a href="https://github.com/amitbrao">GitHub</a>
+        <a href="mailto:amitrao2010@gmail.com">Email me</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="block">
+        <h2>Projects</h2>
+        <ul class="entries">
+          <li>
+            <span class="when">MAY 2026</span>
+            <div>
+              <h3>CRISPR Guide RNA Designer</h3>
+              <span class="meta">Python &middot; Genomics &middot; <a class="underline" href="https://github.com/amitbrao/crispr-guide-designer">Code</a></span>
+              <p>A command-line tool that finds and ranks guide RNAs for CRISPR-Cas9 editing. It locates every SpCas9 target site on both strands, filters out guides with poor GC content or long single-base repeats, and scores the rest for on-target activity (Doench et al. 2014, Rule Set 1) and off-target risk. Validated on the human VEGFA and EMX1 targets; 53 automated tests.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">MAY 2026</span>
+            <div>
+              <h3>DNA Sequence Analyzer</h3>
+              <span class="meta">Python &middot; Bioinformatics &middot; <a class="underline" href="https://github.com/amitbrao/dna-sequence-analyzer">Code</a></span>
+              <p>A toolkit for FASTA files: sliding-window GC content, open reading frames in all six frames, and Needleman-Wunsch alignment that flags single-base changes as transitions or transversions. On human and mouse BRCA1 fragments it found 99.51% identity and a T&rarr;C transition at position 44; 48 automated tests.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <p>Want to talk research, internships, or STEM programs? <a class="underline" href="mailto:amitrao2010@gmail.com">amitrao2010@gmail.com</a></p>
+        <small>&copy; 2026 Amit Rao</small>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
