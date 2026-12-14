@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Amit Rao — Projects</title>
-  <meta name="description" content="Amit Rao, a junior at Leigh High School in San Jose writing Python tools for computational biology.">
+  <meta name="description" content="Amit Rao, a junior at Leigh High School in San Jose learning data science with Python.">
   <meta property="og:title" content="Amit Rao">
-  <meta property="og:description" content="Computational biology, water polo, and a streetwear brand.">
+  <meta property="og:description" content="Data science, Python, water polo, and a streetwear brand.">
   <meta property="og:url" content="https://amitbrao.github.io/v2/">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.ico">
@@ -20,10 +20,11 @@
   <div class="page">
     <aside class="side">
       <h1>Amit <em>Rao</em></h1>
-      <p class="blurb">I write software that reads, compares, and edits DNA.</p>
+      <p class="blurb">I use Python to find the story in data.</p>
       <div class="status">
         <span class="caps">Currently</span>
         <span>Junior at Leigh High School, Class of 2028</span>
+        <span>Focused on data science</span>
         <span>San Jose, CA</span>
       </div>
       <nav class="menu">
@@ -43,26 +44,42 @@
         <h2>Projects</h2>
         <ul class="entries">
           <li>
+            <span class="when">DEC 2026</span>
+            <div>
+              <h3>San Jose Traffic Safety</h3>
+              <span class="meta">Python &middot; pandas &middot; statsmodels &middot; Open data &middot; <a class="underline" href="https://github.com/amitbrao/san-jose-traffic-safety">Code</a></span>
+              <p>Analyzed 56,555 San Jose crashes (2015&ndash;2025) from the city&rsquo;s open data API to find who is killed or seriously injured, when, and where. Pedestrians and motorcyclists are 7% of crashes but 39% of the most serious ones. The city&rsquo;s 31 Vision Zero safety corridors, about 150 miles of road, account for 57% of fatal crashes. A logistic regression ranked the risk factors (AUC 0.79 on held-out crashes); 20 automated tests.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">DEC 2026</span>
+            <div>
+              <h3>Cancer Type Classifier</h3>
+              <span class="meta">Python &middot; scikit-learn &middot; Machine learning &middot; <a class="underline" href="https://github.com/amitbrao/cancer-type-classifier">Code</a></span>
+              <p>Predicts which of five cancers a tumor is (breast, colon, kidney, lung or prostate) from the activity of 20,531 genes in 801 TCGA tumors. Compared four models with 5-fold cross-validation, kept every preprocessing step inside pipelines to prevent data leakage, and scored the best model once on held-out tumors: 161 of 161 correct. A sparse model reached 98.8% using only 32 genes; 12 automated tests.</p>
+            </div>
+          </li>
+          <li>
             <span class="when">MAY 2026</span>
             <div>
               <h3>CRISPR Guide RNA Designer</h3>
-              <span class="meta">Python &middot; Genomics &middot; <a class="underline" href="https://github.com/amitbrao/crispr-guide-designer">Code</a></span>
-              <p>A command-line tool that finds and ranks guide RNAs for CRISPR-Cas9 editing. It locates every SpCas9 target site on both strands, filters out guides with poor GC content or long single-base repeats, and scores the rest for on-target activity (Doench et al. 2014, Rule Set 1) and off-target risk. Validated on the human VEGFA and EMX1 targets; 53 automated tests.</p>
+              <span class="meta">Python &middot; Data processing &middot; Scoring models &middot; <a class="underline" href="https://github.com/amitbrao/crispr-guide-designer">Code</a></span>
+              <p>A command-line tool that scans a DNA sequence for every possible CRISPR-Cas9 target site on both strands, filters out weak candidates, and ranks the rest with a published on-target scoring model (Doench et al. 2014, Rule Set 1) plus an off-target risk check. Validated on the human VEGFA and EMX1 targets; 53 automated tests.</p>
             </div>
           </li>
           <li>
             <span class="when">MAY 2026</span>
             <div>
               <h3>DNA Sequence Analyzer</h3>
-              <span class="meta">Python &middot; Bioinformatics &middot; <a class="underline" href="https://github.com/amitbrao/dna-sequence-analyzer">Code</a></span>
-              <p>A toolkit for FASTA files: sliding-window GC content, open reading frames in all six frames, and Needleman-Wunsch alignment that flags single-base changes as transitions or transversions. On human and mouse BRCA1 fragments it found 99.51% identity and a T&rarr;C transition at position 44; 48 automated tests.</p>
+              <span class="meta">Python &middot; Data analysis &middot; Bioinformatics &middot; <a class="underline" href="https://github.com/amitbrao/dna-sequence-analyzer">Code</a></span>
+              <p>A toolkit for analyzing FASTA sequence files: sliding-window GC content, open reading frames in all six frames, and Needleman-Wunsch alignment that classifies single-base differences as transitions or transversions. Comparing human and mouse BRCA1 fragments, it measured 99.51% identity and found a T&rarr;C transition at position 44; 48 automated tests.</p>
             </div>
           </li>
         </ul>
       </section>
 
       <footer class="foot">
-        <p>Want to talk research, internships, or STEM programs? <a class="underline" href="mailto:amitrao2010@gmail.com">amitrao2010@gmail.com</a></p>
+        <p>Want to talk data science, internships, or STEM programs? <a class="underline" href="mailto:amitrao2010@gmail.com">amitrao2010@gmail.com</a></p>
         <small>&copy; 2026 Amit Rao</small>
       </footer>
     </main>
